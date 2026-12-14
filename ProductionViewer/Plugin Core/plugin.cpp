@@ -55,7 +55,7 @@ static const PluginWireInfo s_wireInfo = { ProductionNet::kSchemaVersion, "0.19.
 static void OnExperienceLoadComplete()
 {
 	SDK::UWorld* world = PluginSdkRuntime::GetWorld();
-	if (!world || world->GetName() != "ChimeraMain")
+	if (!world || _stricmp(world->GetName().c_str(), "ChimeraMain") != 0)
 	{
 		LOG_DEBUG("OnExperienceLoadComplete: ignored (not in ChimeraMain map)");
 		return;
@@ -74,7 +74,7 @@ static void OnExperienceLoadComplete()
 // next world (the main menu in between included) is not read as this one.
 static void OnWorldEndPlay(SDK::UWorld* world, const char* worldName)
 {
-	if (worldName && strcmp(worldName, "ChimeraMain") == 0)
+	if (worldName && _stricmp(worldName, "ChimeraMain") == 0)
 		ProductionTracker::OnSessionEnded();
 }
 
