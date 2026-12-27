@@ -15,6 +15,15 @@ Track everything your factories produce and consume with a live, searchable prod
 
 [line]
 
+[size=5][b]What's new[/b][/size]
+
+[list]
+[*]Smoother in big factories, also while the window is open.
+[*]The save that happens every 30 seconds no longer holds up the game.
+[/list]
+
+[line]
+
 [size=5][b]What It Does[/b][/size]
 
 ProductionViewer adds a dedicated production statistics window that tracks item production and consumption across your entire factory network.
@@ -34,6 +43,12 @@ Open the dashboard at any time using the configured hotkey (default: [b]P[/b]) t
 [*]Per-item totals and production rates per minute[/*]
 [*]Item icons for easier identification, supplied by the loader's image library. A row keeps its place while its icon loads. Ammo and the blueprint items are tracked as separate items, each with its own icon. The old combined row from an earlier version is removed from saved sessions, so these items count again from zero. Item pictures are drawn bigger and sharper than before[/*]
 [*]Keeps working when a game update changes the size of the base core query results, item stacks or the item name helper. The loader now supplies those sizes[/*]
+[*]Dedicated server: reads its game values from the version object map, the same as the client. Keep the mod loader up to date: it carries the rows for each server build[/*]
+[*]Go to item: Go on a production row tracks the item and points to the base, on the map and on screen. Without Go to item, Go works as before.[/*]
+[*]Go overlay: follows base renames, closes when the base is demolished, and finds its base again after loading or travelling. The arrow turns with the camera, so it points the right way in the drone. Distances over 1000 m show in km.[/*]
+[*]Servers: on a dedicated server you see the server's production, not only yours.[/*]
+[*]Features no longer stop working when the game spells an internal name with different capitals.[/*]
+[*]You can now install and update it from the mod loader's Browse list.[/*]
 [/list]
 [b]Time Ranges[/b]
 
@@ -60,10 +75,20 @@ Short-term history windows (5s, 1m, 10m, and 1h) are intentionally reset each ti
 [/b]
 [line]
 
+[size=5][b]Go to Item[/b][/size]
+
+With Go to Item, the Go button on a production row tracks that item and points you to the base you picked, on the full map and on screen. Hover the button to see what it will do, and why when it can't. Without Go to Item nothing is lost: Go opens the overlay and everything else works.
+
+Needs Go to Item 0.1.0 or newer: [url=https://github.com/StarRupture-ModLoader/StarRupture-Plugin-GoToItem]GitHub[/url] | [url=https://www.nexusmods.com/starrupture/mods/161]Nexus[/url]
+
+[line]
+
 [size=5][b]Requires[/b][/size]
+[b]Dedicated server:[/b] keep the mod loader up to date. It carries the version map rows for each server build. On a server build it has no rows for, counting and the split by base switch off.
 
 [url=https://www.nexusmods.com/starrupture/mods/89]AlienX's Mod Loader[/url], ModLoader 1.24.0 or newer. Item icons come from that loader's image library.
 
+Optional: Go to Item 0.1.0 or newer, for tracking items from the Go button. See [b]Go to Item[/b] above.
 [line]
 [b]
 [size=5][b]Installation[/b][/size]
